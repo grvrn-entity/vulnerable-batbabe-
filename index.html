@@ -513,5 +513,27 @@ a:hover {
   </div>
 </footer>
 
+  <!-- Background audio: plays on first user interaction -->
+  <audio id="bg-audio" src="track.mp3" preload="auto" loop></audio>
+
+  <script>
+  (function () {
+    const audio = document.getElementById('bg-audio');
+    if (!audio) return;
+    // Set default volume to 40%
+    audio.volume = 0.4;
+
+    // Start playback on first user interaction (click or touch)
+    function startAudio() {
+      audio.play().catch(() => {});
+      window.removeEventListener('click', startAudio);
+      window.removeEventListener('touchstart', startAudio);
+    }
+
+    window.addEventListener('click', startAudio, { once: true, passive: true });
+    window.addEventListener('touchstart', startAudio, { once: true, passive: true });
+  })();
+  </script>
+
 </body>
 </html>
