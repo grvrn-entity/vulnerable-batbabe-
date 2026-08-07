@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VULNERABLE BATBABE | GRIVERN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1A1A1A;
+  --bg-dark: #0A0A0A;
+  --accent: #4A0404;
+  --text: #F9F6EE;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  line-height: 1.618;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'DotGothic16', sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 90px);
+  color: var(--text);
+  text-shadow: 0 0 40px rgba(74, 4, 4, 0.5);
+}
+
+h2 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin-bottom: 26px;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 68px 0;
+  border-bottom: 1px solid rgba(74, 4, 4, 0.3);
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid var(--accent);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+}
+
+.nav-links {
+  display: none;
+  gap: 26px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  position: relative;
+  background: url('hero-bg.jpg') center center/cover no-repeat;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 40%, rgba(10, 10, 10, 0.3) 70%, transparent 100%);
+  z-index: 1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 42px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 0.5fr 0.5fr;
+  }
+}
+
+.hero-sub {
+  font-family: 'DotGothic16', sans-serif;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.hero-logo {
+  margin-bottom: 26px;
+  max-width: 500px;
+  overflow: hidden;
+}
+
+.logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 0 20px rgba(74, 4, 4, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.logo-img:hover {
+  filter: drop-shadow(0 0 30px rgba(74, 4, 4, 0.8));
+}
+
+.hero-text {
+  margin: 26px 0 42px;
+  opacity: 0.9;
+  max-width: 450px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 42px;
+  background: var(--accent);
+  color: var(--text);
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--accent);
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: transparent;
+  box-shadow: 0 0 30px rgba(74, 4, 4, 0.6);
+}
+
+@media (max-width: 768px) {
+  .hero-logo {
+    max-width: 100%;
+  }
+  .logo-img {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+}
+
+/* LORE */
+.lore-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 42px;
+}
+
+@media (min-width: 768px) {
+  .lore-grid {
+    grid-template-columns: 0.618fr 0.382fr;
+  }
+}
+
+.lore-text p {
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.lore-quote {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  font-style: italic;
+  opacity: 0.9;
+  margin-top: 26px;
+  font-size: 18px;
+}
+
+.lore-visual {
+  aspect-ratio: 1 / 1.618;
+  background: var(--bg-dark);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lore-visual span {
+  font-family: 'DotGothic16', sans-serif;
+  color: rgba(249, 246, 238, 0.25);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+/* FEATURES */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+
+@media (min-width: 768px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-card {
+  background: rgba(10, 10, 10, 0.6);
+  border: 1px solid rgba(74, 4, 4, 0.3);
+  padding: 26px;
+  aspect-ratio: 1 / 1.618;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: all 0.3s;
+}
+
+.feature-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 40px rgba(74, 4, 4, 0.2);
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+.feature-card p {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* GALLERY */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.gallery-item {
+  aspect-ratio: 1 / 1.618;
+  background: var(--bg-dark);
+  border: 1px solid rgba(249, 246, 238, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.gallery-item::after {
+  content: "АРТ";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 12px;
+  color: rgba(249, 246, 238, 0.3);
+  letter-spacing: 0.1em;
+}
+
+.gallery-item:hover {
+  border-color: var(--accent);
+}
+
+/* BRAND */
+.brand-section {
+  background: var(--bg-dark);
+  text-align: center;
+}
+
+.brand-manifesto {
+  max-width: 618px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+.contact-section {
+  text-align: center;
+  padding: 68px 0;
+}
+
+.contact-section p {
+  opacity: 0.7;
+  margin-bottom: 26px;
+  font-size: 17px;
+}
+
+.telegram-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 68px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--text);
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  margin-top: 26px;
+}
+
+.telegram-btn:hover {
+  background: var(--accent);
+  box-shadow: 0 0 30px rgba(74, 4, 4, 0.5);
+}
+
+/* FOOTER */
+.footer {
+  padding: 26px 0;
+  text-align: center;
+  border-top: 1px solid rgba(74, 4, 4, 0.3);
+  font-size: 12px;
+  opacity: 0.5;
+  letter-spacing: 0.1em;
+}
+
+/* GLOW */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(74, 4, 4, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(74, 4, 4, 0.6); }
+}
+
+.glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="logo">GRIVERN</div>
+    <ul class="nav-links">
+      <li><a href="#lore">Лор</a></li>
+      <li><a href="#features">Механики</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#brand">Бренд</a></li>
+      <li><a href="#contact">Связь</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-sub">Готический слешер / 2026</div>
+      <div class="hero-logo">
+        <img src="chroma-logo ck.png" alt="VULNERABLE BATBABE" class="logo-img">
+      </div>
+      <p class="hero-text">Уязвимость не слабость. Это конструктив. Кружево и сталь. Хрупкость и разрушительная сила. Ты не прячешься. Ты выживаешь.</p>
+      <a href="#contact" class="btn glow">Вступить в культ</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lore">
+  <div class="container lore-grid">
+    <div class="lore-text">
+      <h2>КРАСИВАЯ ТЬМА</h2>
+      <p>Мир без полутонов. Ты управляешь девушкой, которая сражается в нижнем белье с мечом-пилой, встроенным в позвоночник. Она связана, но она опасна. Она страдает, но она бьёт первой.</p>
+      <p>Вдохновлено эстетикой Devil May Cry 4, The Darkness 2 и саундтреками Crystal Castles. Это не про пошлость. Это про честность. Про право не извиняться за свою мрачность.</p>
+      <div class="lore-quote">"Девушка улыбается тебе. А потом кусает. Тебе больно и приятно одновременно. Ты хочешь её, но ты боишься её."</div>
+    </div>
+    <div class="lore-visual"><span>КОЛЛАЖ / АТМОСФЕРА</span></div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <h2 style="text-align:center;">ЯДРО БОЕВОЙ СИСТЕМЫ</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⛓️</div>
+        <h3>ГРАНЬ СМЕРТИ</h3>
+        <p>2-3 попадания равны смерти. Каждый удар замедляет героиню. Риск равен вознаграждению. Перфектный уворот открывает окна для контратаки.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗡️</div>
+        <h3>МЕЧ-ПИЛА</h3>
+        <p>Крепится к позвоночнику через корсет. Бьёт автономно. Основной источник урона. Контролируй дистанцию цепями, пока клинок работает.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🩸</div>
+        <h3>ДЕМОНИЧЕСКАЯ ТРАНСФОРМАЦИЯ</h3>
+        <p>Кандалы ломаются от стимуляции боем. Скорость +30%. Урон +50%. Визуальная трансформация и регенерация здоровья.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <h2 style="text-align:center;">АРХИВЫ ОТВЕРГНУТЫХ</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"></div>
+      <div class="gallery-item"></div>
+      <div class="gallery-item"></div>
+      <div class="gallery-item"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section brand-section" id="brand">
+  <div class="container">
+    <h2>GRIVERN</h2>
+    <div class="brand-manifesto">
+      <p>Мы создаём вещи для отвергнутых. Тех, кого выкинули из стада. Мы не продаём одежду. Мы продаём право не извиняться. Асимметрия. Низкая посадка. Живая текстура. Если ты не понимаешь — это не для тебя.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <h2>ПРИСОЕДИНЯЙСЯ К АРМИИ</h2>
+    <p>Закрытый доступ. Дропы. Лор. Без мусора.</p>
+    <a href="https://t.me/grivvern" target="_blank" class="telegram-btn">TELEGRAM: @GRIVVERN</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 GRIVERN ARCHIVES. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+</body>
+</html>
