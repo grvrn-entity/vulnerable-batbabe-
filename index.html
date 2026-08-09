@@ -363,11 +363,17 @@ a:hover {
 }
 
 .asset-card {
-  background: rgba(10, 10, 10, 0.6);
-  border: 1px solid rgba(74, 4, 4, 0.3);
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(74, 4, 4, 0.25);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.asset-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
 }
 
 .asset-card img {
@@ -378,15 +384,13 @@ a:hover {
 }
 
 .asset-card p {
-  padding: 16px;
+  padding: 20px;
   font-size: 15px;
-  opacity: 0.9;
-  background: rgba(26, 26, 26, 0.95);
-  background: var(--bg-dark);
-  border: 1px solid rgba(249, 246, 238, 0.1);
-  overflow: hidden;
-  position: relative;
-  transition: border-color 0.3s;
+  color: var(--text);
+  opacity: 1;
+  background: rgba(12, 12, 12, 0.98);
+  border-top: 1px solid rgba(74, 4, 4, 0.15);
+  margin: 0;
 }
 
 .menu-item:hover {
@@ -500,12 +504,12 @@ a:hover {
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
-      <div class="hero-sub">Готический слешер / 2027</div>
+      <div class="hero-sub">ГОТИЧЕСКИЙ СЛЕШЕР / 2027</div>
       <div class="hero-logo">
         <img src="chroma-logo ck.png" alt="VULNERABLE BATBABE" class="logo-img">
       </div>
-      <p class="hero-text">Уязвимость не слабость. Это конструктив. Кружево и сталь. Хрупкость и разрушительная сила. Ты не прячешься. Ты выживаешь.</p>
-      <a href="#contact" class="btn glow">Вступить в культ</a>
+      <p class="hero-text">Девушка с мечом-пилой в позвоночнике. Руки скованы за спиной. Бельё — единственная одежда. Она уклоняется или умирает.</p>
+      <a href="#contact" class="btn glow">СТАТЬ ЧАСТЬЮ КУЛЬТА</a>
     </div>
   </div>
 </section>
@@ -513,9 +517,9 @@ a:hover {
 <section class="section" id="menu">
   <div class="container">
     <div style="text-align:center; margin-bottom:18px;">
-      <div class="menu-panel">ВАРИАНТЫ ИГРОВОГО МЕНЮ</div>
+      <div class="menu-panel">ВАРИАНТЫ ИНТЕРФЕЙСА</div>
     </div>
-    <p style="max-width:780px; margin:0 auto 32px; opacity:0.85; text-align:center; font-size:17px; line-height:1.7;">Каждое меню — это окно в атмосферу. Сквозь текстуры, шрифты и цветовой контраст вы видите, как должно выглядеть настоящее утверждение: некомфортное, но притягательное. Выбирай интерфейс, который не стесняется своих теней.</p>
+    <p style="max-width:780px; margin:0 auto 32px; opacity:0.85; text-align:center; font-size:17px; line-height:1.7;">Интерфейс — это вход. Каждый вариант — другой срез атмосферы. Ты выбираешь не меню — ты выбираешь, как тебе будет больно.</p>
     <div class="menu-grid">
       <div class="menu-item"><img src="menu1.jpg" alt="Вариант меню 1"></div>
       <div class="menu-item"><img src="menu2.jpg" alt="Вариант меню 2"></div>
@@ -531,8 +535,8 @@ a:hover {
   <div class="container lore-grid">
     <div class="lore-text">
       <h2>КРАСИВАЯ ТЬМА</h2>
-      <p>Мир без полутонов. Ты управляешь девушкой, которая сражается в нижнем белье с мечом-пилой, встроенным в позвоночник. Она связана, но она опасна. Она страдает, но она бьёт первой.</p>
-      <p>Вдохновлено эстетикой Devil May Cry 4, The Darkness 2 и саундтреками Crystal Castles. Это не про пошлость. Это про честность. Про право не извиняться за свою мрачность.</p>
+      <p>Мир без полутонов. Ты управляешь девушкой, которую раздели до кружева и приковали к собственной смерти.</p>
+      <p>Меч-пила встроен в позвоночник. Руки скованы за спиной. Говорить нельзя — только двигаться. Она бьёт первой.</p>
       <div class="lore-quote">"Девушка улыбается тебе. А потом кусает. Тебе больно и приятно одновременно. Ты хочешь её, но ты боишься её."</div>
     </div>
     <div class="lore-visual"><span>КОЛЛАЖ / АТМОСФЕРА</span></div>
@@ -546,17 +550,17 @@ a:hover {
       <div class="feature-card">
         <div class="feature-icon">⛓️</div>
         <h3>ГРАНЬ СМЕРТИ</h3>
-        <p>2-3 попадания равны смерти. Каждый удар замедляет героиню. Риск равен вознаграждению. Перфектный уворот открывает окна для контратаки.</p>
+        <p>2–3 попадания — смерть. Каждый удар замедляет. Перфектный уворот — единственный шанс. Риск = награда.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🗡️</div>
         <h3>МЕЧ-ПИЛА</h3>
-        <p>Крепится к позвоночнику через корсет. Бьёт автономно. Основной источник урона. Контролируй дистанцию цепями, пока клинок работает.</p>
+        <p>Встроен в позвоночник через корсет. Бьёт автономно. Руки бесполезны — управляй движением тела.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🩸</div>
         <h3>ДЕМОНИЧЕСКАЯ ТРАНСФОРМАЦИЯ</h3>
-        <p>Кандалы ломаются от стимуляции боем. Скорость +30%. Урон +50%. Визуальная трансформация и регенерация здоровья.</p>
+        <p>Кандалы ломаются от стимуляции боем. Скорость +30%. Урон +50%. Ты перестаёшь быть жертвой. На 15 секунд.</p>
       </div>
     </div>
   </div>
@@ -565,6 +569,7 @@ a:hover {
 <section class="section" id="gallery">
   <div class="container">
     <h2 style="text-align:center;">АРХИВЫ ОТВЕРГНУТЫХ</h2>
+    <p style="max-width:780px; margin:0 auto 32px; opacity:0.85; text-align:center; font-size:17px; line-height:1.7;">Кадры, которые не должны существовать. Скриншоты, от которых хочется отвести глаза. Но ты не отводишь.</p>
     <div class="gallery-grid">
       <div class="gallery-item"><img src="heroine.jpg" alt="Главная героиня"></div>
       <div class="gallery-item"><img src="collage.jpg" alt="Атмосферный коллаж"></div>
@@ -581,15 +586,15 @@ a:hover {
     <div class="asset-grid">
       <div class="asset-card">
         <img src="blade.jpg" alt="Blade asset">
-        <p>Blade — крепится к корсету позвоночника, становится частью движения.</p>
+        <p>Blade — Крепится к корсету позвоночника. Становится продолжением движения. Не оружие — продолжение боли.</p>
       </div>
       <div class="asset-card">
         <img src="corset.jpg" alt="Corset asset">
-        <p>Corset — корсет, который не держит, а направляет силу.</p>
+        <p>Corset — Не держит — направляет. Teacore-кожа, воронёная сталь. Штифты в костях. Ты не можешь его снять.</p>
       </div>
       <div class="asset-card">
         <img src="panties.jpg" alt="Panties asset">
-        <p>Panties — символ уязвимости, заключённой в жёсткой эстетике.</p>
+        <p>Panties — Белый хлопок. Кружевная отделка. Единственное, что осталось. Символ уязвимости, вшитой в эстетику.</p>
       </div>
     </div>
   </div>
@@ -597,22 +602,22 @@ a:hover {
 
 <section class="section" id="setting">
   <div class="container">
-    <h2 style="text-align:center;">МИР GRIVERN</h2>
+    <h2 style="text-align:center;">ЛОКАЦИИ</h2>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon">🌑</div>
-        <h3>ГОРОД ТЕНЕЙ</h3>
-        <p>Улицы здесь живут. Тёмный район, где каждая вывеска — это знак квеста, а каждый фонарь — ловушка.</p>
+        <div class="feature-icon">🏛️</div>
+        <h3>ТРОННЫЙ ЗАЛ</h3>
+        <p>Чёрный мрамор. Статуи ангелов без лиц. Свечи в лужах воска. Здесь начинается твой путь. Отсюда нет выхода.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🖤</div>
-        <h3>КУЛЬТ НЕВИДИМЫХ</h3>
-        <p>Не всем можно верить. Союзы заключаются в темноте, где сигналы проходят через шёпот и кровь.</p>
+        <div class="feature-icon">🌧️</div>
+        <h3>ГОТИЧЕСКИЙ ДВОР</h3>
+        <p>Проливной дождь. Рваные бархатные шторы. Ты выходишь под воду. Твоё бельё промокает насквозь.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔥</div>
-        <h3>ФИЗИКА БОЛИ</h3>
-        <p>Окружение — не декор. Лезвие рвёт, огонь горит, стекло режет. Здесь каждое действие имеет вес.</p>
+        <div class="feature-icon">🦴</div>
+        <h3>КАТАКОМБЫ</h3>
+        <p>Скользкие плиты. Затопленные архивы. Кости и тина. Ты идёшь вниз. Ты не боишься темноты. Ты сама — тьма.</p>
       </div>
     </div>
   </div>
