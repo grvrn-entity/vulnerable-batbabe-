@@ -350,20 +350,38 @@ a:hover {
   border-color: var(--accent);
 }
 
-.menu-grid {
+.asset-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 16px;
 }
 
 @media (min-width: 768px) {
-  .menu-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .asset-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.menu-item {
+.asset-card {
+  background: rgba(10, 10, 10, 0.6);
+  border: 1px solid rgba(74, 4, 4, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-card img {
+  width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.asset-card p {
+  padding: 16px;
+  font-size: 15px;
+  opacity: 0.9;
+  background: rgba(26, 26, 26, 0.95);
   background: var(--bg-dark);
   border: 1px solid rgba(249, 246, 238, 0.1);
   overflow: hidden;
@@ -468,9 +486,11 @@ a:hover {
   <div class="container nav-inner">
     <div class="logo">GRIVERN</div>
     <ul class="nav-links">
+      <li><a href="#menu">Меню</a></li>
       <li><a href="#lore">Лор</a></li>
       <li><a href="#features">Механики</a></li>
       <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#setting">Мир</a></li>
       <li><a href="#brand">Бренд</a></li>
       <li><a href="#contact">Связь</a></li>
     </ul>
@@ -495,10 +515,13 @@ a:hover {
     <div style="text-align:center; margin-bottom:18px;">
       <div class="menu-panel">ВАРИАНТЫ ИГРОВОГО МЕНЮ</div>
     </div>
+    <p style="max-width:780px; margin:0 auto 32px; opacity:0.85; text-align:center; font-size:17px; line-height:1.7;">Каждое меню — это окно в атмосферу. Сквозь текстуры, шрифты и цветовой контраст вы видите, как должно выглядеть настоящее утверждение: некомфортное, но притягательное. Выбирай интерфейс, который не стесняется своих теней.</p>
     <div class="menu-grid">
       <div class="menu-item"><img src="menu1.jpg" alt="Вариант меню 1"></div>
       <div class="menu-item"><img src="menu2.jpg" alt="Вариант меню 2"></div>
       <div class="menu-item"><img src="menu3.jpg" alt="Вариант меню 3"></div>
+      <div class="menu-item"><img src="menu4.jpg" alt="Вариант меню 4"></div>
+      <div class="menu-item"><img src="menu5-final.jpg" alt="Вариант меню 5"></div>
     </div>
   </div>
 </section>
@@ -543,10 +566,54 @@ a:hover {
   <div class="container">
     <h2 style="text-align:center;">АРХИВЫ ОТВЕРГНУТЫХ</h2>
     <div class="gallery-grid">
-      <div class="gallery-item"></div>
-      <div class="gallery-item"></div>
-      <div class="gallery-item"></div>
-      <div class="gallery-item"></div>
+      <div class="gallery-item"><img src="heroine.jpg" alt="Главная героиня"></div>
+      <div class="gallery-item"><img src="collage.jpg" alt="Атмосферный коллаж"></div>
+      <div class="gallery-item"><img src="menu4.jpg" alt="Дополнительный экран"></div>
+      <div class="gallery-item"><img src="menu5 final.jpg" alt="Финальный монтаж"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="assets">
+  <div class="container">
+    <h2 style="text-align:center;">АССЕТЫ</h2>
+    <p style="max-width:780px; margin:0 auto 32px; opacity:0.85; text-align:center; font-size:17px; line-height:1.7;">Визуальные элементы, которые задают тон. Используем редкие детали, чтобы добавить текстуру, шипы и шифр в мир GRIVERN.</p>
+    <div class="asset-grid">
+      <div class="asset-card">
+        <img src="../assets/blade.jpg" alt="Blade asset">
+        <p>Blade — лезвие рока. Готово прорезать любую тьму.</p>
+      </div>
+      <div class="asset-card">
+        <img src="../assets/corset.jpg" alt="Corset asset">
+        <p>Corset — корсет, который не держит, а направляет силу.</p>
+      </div>
+      <div class="asset-card">
+        <img src="../assets/panties.jpg" alt="Panties asset">
+        <p>Panties — символ уязвимости и провокации одновременно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="setting">
+  <div class="container">
+    <h2 style="text-align:center;">МИР GRIVERN</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌑</div>
+        <h3>ГОРОД ТЕНЕЙ</h3>
+        <p>Улицы здесь живут. Тёмный район, где каждая вывеска — это знак квеста, а каждый фонарь — ловушка.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖤</div>
+        <h3>КУЛЬТ НЕВИДИМЫХ</h3>
+        <p>Не всем можно верить. Союзы заключаются в темноте, где сигналы проходят через шёпот и кровь.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>ФИЗИКА БОЛИ</h3>
+        <p>Окружение — не декор. Лезвие рвёт, огонь горит, стекло режет. Здесь каждое действие имеет вес.</p>
+      </div>
     </div>
   </div>
 </section>
